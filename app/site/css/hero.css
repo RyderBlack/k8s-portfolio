@@ -1,0 +1,79 @@
+:root {
+  --ink: #0b2a3a;
+  --ivory: #f7efdf;
+  --koi: #ff7a45;
+  --display: "Bahnschrift", "DIN Alternate", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --body: "Segoe UI Variable Text", "Segoe UI", "Avenir Next", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--ink); color: var(--ivory); font: 1.0625rem/1.55 var(--body); }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--koi); outline-offset: 4px; }
+
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100vh; min-height: 100svh;
+  padding: 5.5rem clamp(1.1rem, 3vw, 2.5rem) clamp(1.1rem, 3vw, 2.5rem);
+  display: grid; gap: 1.5rem;
+  grid-template: 1fr auto / minmax(0, 1.08fr) minmax(0, 1fr);
+  background: radial-gradient(circle at 70% 25%, #1c5260, var(--ink) 65%);
+}
+.hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#water { z-index: -2; }
+#surface { z-index: -1; }
+
+.top { position: fixed; z-index: 10; inset: 0 0 auto; padding: .9rem clamp(1.1rem, 3vw, 2.5rem); display: flex; justify-content: space-between; align-items: center; gap: 1rem; transition: background-color .3s; }
+.top.solid { background: #071c27; }
+.top nav { display: flex; align-items: center; gap: clamp(.9rem, 2.5vw, 2rem); }
+.top a { text-underline-offset: .3em; text-decoration-thickness: 1px; white-space: nowrap; padding: .5rem 0; }
+.top a:hover { text-decoration-color: var(--koi); text-decoration-thickness: 3px; }
+.top .cv { background: var(--ivory); color: var(--ink); padding: .5rem 1.1rem; border-radius: 99px; text-decoration: none; font-weight: 600; }
+.top .cv:hover { background: var(--koi); }
+
+.copy { align-self: end; max-width: 40rem; text-shadow: 0 1px 14px rgb(6 24 34 / .75); pointer-events: none; }
+.copy button, .copy #panel { pointer-events: auto; }
+h1 { font: 700 clamp(3.4rem, 9vw, 8.2rem)/.86 var(--display); letter-spacing: -.035em; margin-bottom: 1.6rem; }
+h1 span { display: block; }
+.role { font: 600 clamp(1.3rem, 2.2vw, 1.75rem)/1.25 var(--display); max-width: 24ch; margin-bottom: .8rem; }
+#intro p:not(.role) { max-width: 46ch; }
+#intro { position: relative; }
+#intro::before { content: ""; position: absolute; inset: -1rem -2rem; z-index: -1; background: radial-gradient(closest-side, rgb(8 32 45 / .8), transparent); }
+.hint { margin-top: .8rem; color: #ffc3a6; }
+
+#panel { max-width: 36rem; outline: 0; padding: 1.3rem 1.5rem; border-radius: 1.2rem; background: rgb(8 32 45 / .82); }
+#panel h2 { font: 700 2rem/1.1 var(--display); margin-bottom: .5rem; }
+#panel ul { padding: 0; list-style: none; margin: 1rem 0 1.2rem; }
+#panel li { padding: .5rem 0; border-top: 1px solid rgb(247 239 223 / .3); }
+#panel strong { color: #ffc3a6; }
+
+.field { position: relative; min-height: 20rem; pointer-events: none; }
+.pad {
+  position: absolute; left: 0; top: 0; pointer-events: auto;
+  border: 0; border-radius: 50%; background: none;
+  font: 600 1.15rem/1 var(--display); text-shadow: 0 1px 5px #10281b;
+}
+.pad:hover, .pad[aria-expanded="true"] { text-decoration: underline 3px var(--koi); text-underline-offset: .35em; }
+
+.controls { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.controls button, #panel-close {
+  min-height: 2.75rem; padding: .4rem 1.1rem; border-radius: 99px;
+  border: 1px solid rgb(247 239 223 / .55); background: rgb(11 42 58 / .72);
+}
+.controls button:hover, #panel-close:hover { background: var(--ivory); color: var(--ink); }
+#log { min-height: 1.6em; margin-left: .5rem; }
+
+/* Sans JavaScript ou avant son chargement */
+html:not(.live) .field { display: flex; flex-wrap: wrap; align-content: end; gap: 1rem; }
+html:not(.live) .pad { position: static; }
+html:not(.live) .controls { visibility: hidden; }
+
+@media (max-width: 819px) {
+  .hero { grid-template: auto minmax(21rem, 1fr) auto / minmax(0, 1fr); }
+  .top { gap: .8rem; }
+  .top nav { flex: 1; gap: .4rem; justify-content: space-between; font-size: 1rem; }
+  .top .cv { padding: .45rem .8rem; font-size: 1rem; }
+  h1 { font-size: clamp(3.2rem, 17vw, 6rem); margin-bottom: 1rem; }
+  #log { flex-basis: 100%; margin: 0; }
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>Ryhad Boughanmi – Systèmes, réseaux et cybersécurité</title>
+  <meta name="description" content="Portfolio de Ryhad Boughanmi, étudiant à 42 Marseille : administration système, réseaux et cybersécurité, en route vers le cloud.">
+  <meta name="theme-color" content="#0b2a3a">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="canonical" href="https://ryhad.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://ryhad.com/">
+  <meta property="og:title" content="Ryhad Boughanmi – Systèmes, réseaux et cybersécurité">
+  <meta property="og:description" content="Un étang interactif pour découvrir mes projets système, réseau et cyber.">
+  <meta property="og:image" content="https://ryhad.com/img/partage.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/pond.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ryhad Boughanmi",
+    "url": "https://ryhad.com/",
+    "image": "https://ryhad.com/img/partage.jpg",
+    "description": "Étudiant à 42 Marseille : systèmes, réseaux et cybersécurité.",
+    "address": { "@type": "PostalAddress", "addressLocality": "Marseille", "addressCountry": "FR" },
+    "knowsAbout": ["Cybersécurité", "Réseaux", "Linux", "Docker"],
+    "sameAs": ["https://www.linkedin.com/in/boughanmiryhad", "https://github.com/RyderBlack"]
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#projets">Aller aux projets</a>
+<header class="top" id="top">
+  <nav aria-label="Navigation principale">
+    <a href="#projets">Projets</a>
+    <a href="#labo">Labo</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="cv" href="assets/CV_Ryhad_BOUGHANMI.pdf">Mon CV</a>
+</header>
+<button type="button" id="pause" hidden>Pause</button>
+<canvas id="depth" aria-hidden="true"></canvas>
+<main>
+  <section class="hero" id="hero" aria-labelledby="name">
+    <canvas id="water" aria-hidden="true"></canvas>
+    <canvas id="surface" aria-hidden="true"></canvas>
+
+    <div class="copy">
+      <h1 id="name">Ryhad <span>Boughanmi</span></h1>
+      <div id="intro">
+        <p class="role">Systèmes, réseaux et cybersécurité. Prochaine rive&nbsp;: le cloud.</p>
+        <p>Étudiant à 42 Marseille, je cherche un stage de 6 mois en cybersécurité à partir de début 2027.</p>
+        <p class="hint">Choisis un nénuphar, ou touche l'eau pour nourrir les koïs.</p>
+      </div>
+      <div id="panel" tabindex="-1" hidden>
+        <h2 id="panel-title"></h2>
+        <p id="panel-text"></p>
+        <ul id="panel-list"></ul>
+        <button type="button" id="panel-close">Retour à l'étang</button>
+      </div>
+    </div>
+
+    <div class="field" id="field" role="group" aria-label="Domaines">
+      <button type="button" class="pad" data-domain="systeme" aria-expanded="false" aria-controls="panel">Système</button>
+      <button type="button" class="pad" data-domain="reseau" aria-expanded="false" aria-controls="panel">Réseau</button>
+      <button type="button" class="pad" data-domain="cyber" aria-expanded="false" aria-controls="panel">Cyber</button>
+      <button type="button" class="pad" data-domain="cloud" aria-expanded="false" aria-controls="panel">Cloud</button>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="intrude">Simuler une intrusion</button>
+      <button type="button" id="feed">Nourrir les koïs</button>
+      <p id="log" role="status"></p>
+    </div>
+  </section>
+
+  <div class="deep">
+    <section id="profil" class="who" aria-labelledby="t-profil">
+      <img src="img/ryhad.webp" width="520" height="520" alt="Ryhad Boughanmi, lunettes rondes et chemise rayée">
+      <div>
+        <h2 id="t-profil">Du web et de la 3D vers l'infrastructure</h2>
+        <p class="lead">J'ai commencé par ce que l'on voit à l'écran. Aujourd'hui, je m'intéresse à ce qui le fait tenir debout, et à la façon de le protéger.</p>
+        <p>Je prépare un titre RNCP de niveau 7 (Bac+5) à 42 Marseille. J'ai travaillé deux ans à Montréal et je parle anglais au quotidien professionnel (TOEIC 880).</p>
+        <p class="offer"><b>Stage de 6 mois en sécurité des systèmes et réseaux, dès début 2027.</b></p>
+        <p class="act"><a class="cta" href="assets/CV_Ryhad_BOUGHANMI.pdf">Voir mon CV</a> <a href="#contact">Me contacter</a></p>
+      </div>
+    </section>
+
+    <section id="projets" aria-labelledby="t-projets">
+      <h2 id="t-projets">Ce que j'ai déjà monté, cassé et réparé</h2>
+
+      <article class="inception">
+        <div>
+          <h3>Inception</h3>
+          <p>Création de conteneurs et services avec Docker Compose (NGINX, WordPress, MariaDB), TLS et configuration Linux.</p>
+          <p class="try">Clique sur un service pour le faire tomber.</p>
+        </div>
+        <div class="stack" id="stack">
+          <span class="client">Visiteur</span>
+          <button type="button" data-name="NGINX"><b>NGINX</b><small>TLS, port 443</small></button>
+          <button type="button" data-name="WordPress"><b>WordPress</b><small>PHP-FPM</small></button>
+          <button type="button" data-name="MariaDB"><b>MariaDB</b><small>données</small></button>
+          <p role="status" id="stack-state">Tous les services répondent.</p>
+        </div>
+      </article>
+
+      <div class="pair">
+        <article>
+          <h3>Snow Crash</h3>
+          <p>Une machine Linux volontairement mal protégée. À chaque niveau, je repère une erreur de droits, de script ou de programme, je l'exploite, puis j'explique comment l'éviter.</p>
+          <p class="with">Linux, permissions, Wireshark</p>
+        </article>
+        <article>
+          <h3>Darkly</h3>
+          <p>L'audit d'une application web truffée de failles. J'y ai travaillé comme un testeur : cartographier, vérifier, documenter et proposer un correctif.</p>
+          <p class="with">Sécurité web, HTTP, rapport</p>
+        </article>
+      </div>
+
+      <article class="x2r">
+        <h3>X-2R</h3>
+        <p>Une messagerie en temps réel écrite en C, avec son serveur TCP, ses clients GTK et une base PostgreSQL hébergée sur un Raspberry Pi.</p>
+        <a href="https://github.com/RyderBlack/X-2R">Lire le code de X-2R</a>
+      </article>
+
+      <dl class="more">
+        <div><dt>Born2beRoot</dt><dd>Un serveur Linux installé et durci à la main.</dd></div>
+        <div><dt>NetPractice</dt><dd>Des réseaux en panne à remettre d'aplomb : adresses, masques, routes.</dd></div>
+        <div><dt>RAG et agents IA</dt><dd>De l'ingestion de documents au comparatif de cinq modèles.</dd></div>
+        <div><dt>libasm</dt><dd>Des fonctions de base réécrites en assembleur.</dd></div>
+        <div><dt>Camagru</dt><dd>Une application web de partage de photos.</dd></div>
+      </dl>
+    </section>
+
+    <section id="labo" aria-labelledby="t-labo">
+      <h2 id="t-labo">Prochaine plongée&nbsp;: un détecteur d'intrusion en Rust</h2>
+      <p class="lead">Je prépare ce projet pour réunir ce que j'apprends : lire du trafic réseau, repérer un scan de ports, puis déployer l'outil sur mon propre cluster.</p>
+      <div class="scan">
+        <div class="scan-controls">
+          <label for="limit">Alerte à partir de <output id="limit-out" for="limit">8</output> ports différents</label>
+          <input type="range" id="limit" min="3" max="20" value="8">
+          <button type="button" id="scan-run">Lancer un scan simulé</button>
+          <p role="status" id="scan-state">Le réseau est calme.</p>
+        </div>
+        <div class="ports" id="ports" aria-hidden="true"></div>
+      </div>
+      <ol class="steps">
+        <li><b>Capturer</b> du trafic et le comprendre avec Wireshark</li>
+        <li><b>Détecter</b> les scans avec un outil écrit en Rust</li>
+        <li><b>Créer</b> les machines avec Terraform</li>
+        <li><b>Configurer</b> et durcir avec Ansible</li>
+        <li><b>Déployer</b> et superviser sur Kubernetes</li>
+      </ol>
+    </section>
+
+    <section id="parcours" aria-labelledby="t-parcours">
+      <h2 id="t-parcours">Le chemin jusqu'ici</h2>
+      <div class="paths">
+        <div>
+          <h3>Expérience</h3>
+          <ul>
+            <li><b>Infographiste 3D, auto-entrepreneur</b><span>Marseille, 2022–2025</span></li>
+            <li><b>Conseiller service à la clientèle, Toyota</b><span>Montréal, 2019–2020</span></li>
+            <li><b>Développeur web, CTRLweb</b><span>Montréal, 2018–2019</span></li>
+            <li><b>Stage développeur front-end, Totem Mobi</b><span>Marseille, mars 2017</span></li>
+            <li><b>Ambassadeur et tuteur bénévole des Piscines</b><span>42 Marseille</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Formation</h3>
+          <ul>
+            <li><b>Cursus 42, titre RNCP 7 en préparation</b><span>42 Marseille, 2025–2027</span></li>
+            <li><b>Networking Basics, badge Cisco</b><span>Novembre 2026, <a href="https://www.credly.com/badges/43b9681d-1f39-4110-bc0a-352016c58b31">vérifier sur Credly</a></span></li>
+            <li><b>Infographie 3D</b><span>Wecast / tuto.com, 2021–2022</span></li>
+            <li><b>Développement web</b><span>École Centrale Méditerranée et Simplon, 2016–2017</span></li>
+            <li><b>BTS Management des unités commerciales</b><span>Lycée Maximilien de Sully, 2013–2015</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="t-contact">
+      <h2 id="t-contact">On ouvre une connexion&nbsp;?</h2>
+      <div class="reach">
+        <p><button type="button" id="mail">Afficher mon e-mail</button>
+          <a href="https://www.linkedin.com/in/boughanmiryhad">LinkedIn</a>
+          <a href="https://github.com/RyderBlack">GitHub</a></p>
+      </div>
+      <div class="term" id="term">
+        <div id="term-out" role="log" aria-label="Sortie du terminal" tabindex="0"><p>Bienvenue. Tape « aide » pour voir les commandes.</p></div>
+        <form id="term-form">
+          <label for="term-in">visiteur@etang:~$</label>
+          <input id="term-in" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><p>Conçu et codé par Ryhad Boughanmi. Site statique, sans cookie ni traceur.</p><a href="#top">Remonter à la surface</a></footer>
+</body>
+</html>
