@@ -5,6 +5,12 @@ I don't deploy anything by hand: I push a change to GitHub, and Argo CD applies 
 
 This is a learning project, inspired by the *Inception-of-Things* subject from 42.
 
+## Demo
+
+[![Watch the demo](https://img.youtube.com/vi/hIZT3oNRTD8/maxresdefault.jpg)](https://youtu.be/hIZT3oNRTD8)
+
+A 2-minute video: self-healing, release of a new version, and a pod blocked by a NetworkPolicy.
+
 ## Architecture
 
 ```mermaid
